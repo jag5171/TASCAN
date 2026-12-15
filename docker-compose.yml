@@ -1,0 +1,146 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: tascan-postgres
+    environment:
+      POSTGRES_USER: tascan
+      POSTGRES_PASSWORD: tascan
+      POSTGRES_DB: olist
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tascan -d olist"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mongo1:
+    image: mongo:8.0
+    container_name: tascan-mongo1
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo1:/data/db
+
+  mongo2:
+    image: mongo:8.0
+    container_name: tascan-mongo2
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo2:/data/db
+
+  mongo3:
+    image: mongo:8.0
+    container_name: tascan-mongo3
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongo3:/data/db
+
+  mongo-init:
+    image: mongo:8.0
+    container_name: tascan-mongo-init
+    depends_on:
+      - mongo1
+      - mongo2
+      - mongo3
+    restart: "no"
+    entrypoint: ["bash", "-lc"]
+    command: >
+      "sleep 8;
+       mongosh --host mongo1:27017 --eval '
+       try { rs.status() } catch (e) {
+         rs.initiate({_id:"rs0",members:[
+           {_id:0,host:"mongo1:27017",priority:2},
+           {_id:1,host:"mongo2:27017",priority:1},
+           {_id:2,host:"mongo3:27017",priority:1}
+         ]})
+       }';
+       sleep 5"
+
+  cassandra1:
+    image: cassandra:5.0
+    container_name: tascan-cassandra1
+    environment:
+      CASSANDRA_CLUSTER_NAME: tascan
+      CASSANDRA_DC: dc1
+      CASSANDRA_RACK: rack1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+      CASSANDRA_SEEDS: cassandra1
+    ports:
+      - "9042:9042"
+    volumes:
+      - cassandra1:/var/lib/cassandra
+
+  cassandra2:
+    image: cassandra:5.0
+    container_name: tascan-cassandra2
+    depends_on:
+      - cassandra1
+    environment:
+      CASSANDRA_CLUSTER_NAME: tascan
+      CASSANDRA_DC: dc1
+      CASSANDRA_RACK: rack1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+      CASSANDRA_SEEDS: cassandra1
+    ports:
+      - "9043:9042"
+    volumes:
+      - cassandra2:/var/lib/cassandra
+
+  cassandra3:
+    image: cassandra:5.0
+    container_name: tascan-cassandra3
+    depends_on:
+      - cassandra1
+    environment:
+      CASSANDRA_CLUSTER_NAME: tascan
+      CASSANDRA_DC: dc1
+      CASSANDRA_RACK: rack1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+      CASSANDRA_SEEDS: cassandra1
+    ports:
+      - "9044:9042"
+    volumes:
+      - cassandra3:/var/lib/cassandra
+
+
+  runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.runner
+    container_name: tascan-runner
+    working_dir: /work
+    volumes:
+      - .:/work
+    environment:
+      POSTGRES_DSN: postgresql://tascan:tascan@postgres:5432/olist
+      MONGODB_URI: mongodb://mongo1:27017,mongo2:27017,mongo3:27017/?replicaSet=rs0
+      MONGODB_DB: olist
+      CASSANDRA_CONTACT_POINTS: cassandra1,cassandra2,cassandra3
+      CASSANDRA_PORT: 9042
+      CASSANDRA_KEYSPACE: olist
+      DATA_DIR: /work/data/raw
+      RESULTS_DIR: /work/results
+    depends_on:
+      - postgres
+      - mongo1
+      - mongo2
+      - mongo3
+    command: ["sleep", "infinity"]
+
+volumes:
+  pgdata:
+  mongo1:
+  mongo2:
+  mongo3:
+  cassandra1:
+  cassandra2:
+  cassandra3:
+

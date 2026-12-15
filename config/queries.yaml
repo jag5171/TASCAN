@@ -1,0 +1,16 @@
+queries:
+  - id: Q1_order_by_id
+    sql: "SELECT order_id, customer_id, order_status FROM orders WHERE order_id = '{order_id}'"
+    backends: [postgres, mongo, cassandra]
+  - id: Q2_customer_by_id
+    sql: "SELECT customer_id, customer_city, customer_state FROM customers WHERE customer_id = '{customer_id}'"
+    backends: [postgres, mongo, cassandra]
+  - id: Q3_item_count
+    sql: "SELECT COUNT(*) AS n FROM order_items WHERE order_id = '{order_id}'"
+    backends: [postgres, mongo, cassandra]
+  - id: Q4_payment_sum
+    sql: "SELECT SUM(payment_value) AS total FROM order_payments WHERE order_id = '{order_id}'"
+    backends: [postgres, mongo, cassandra]
+  - id: Q5_status_count
+    sql: "SELECT order_status, COUNT(*) AS n FROM orders GROUP BY order_status ORDER BY order_status"
+    backends: [postgres, mongo]

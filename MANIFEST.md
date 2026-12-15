@@ -1,0 +1,25 @@
+# Artifact Manifest
+
+- `README.md` — research concept, architecture, questions, hypotheses, experiment matrix, execution guide.
+- `paper/ROADMAP.md` — section-by-section publication roadmap and experimental protocol.
+- `paper/LITERATURE_REVIEW.md` — focused 2022–2026 literature synthesis and gap analysis.
+- `paper/literature_matrix.csv` — structured recent-literature extraction matrix.
+- `paper/references.bib` — recent references used by the seed review.
+- `paper/RESULTS_TEMPLATE.md` — publication tables to populate after real runs.
+- `docker-compose.yml` — PostgreSQL, three-node MongoDB, three-node Cassandra, Python runner.
+- `Dockerfile.runner` / `requirements.txt` — reproducible experiment client environment.
+- `scripts/download_olist.py` — Kaggle Olist downloader.
+- `scripts/create_smoke_data.py` — tiny synthetic Olist-shaped data for infrastructure testing only.
+- `scripts/load_olist.py` — relational/document/wide-column loaders and transaction fixtures.
+- `scripts/partition_mongo.sh` / `partition_cassandra.sh` — network fault injection.
+- `scripts/run_cap_experiment.sh` — CAP experiment orchestrator.
+- `scripts/restart_mongo_primary.sh` — durability/failover helper.
+- `src/tascan/planner.py` — capability-aware native/guarded/reject planning.
+- `src/tascan/sqlmongo.py` — auditable SQL-to-Mongo query-subset compiler.
+- `src/tascan/sqlcassandra.py` — conservative partition-key SQL-to-CQL compiler.
+- `src/tascan/adapters/` — database adapters.
+- `src/tascan/benchmarks/` — equivalence, ACID, CAP, performance and summarization scripts.
+- `config/queries.yaml` — starter query corpus.
+- `tests/` — planner/compiler unit tests (run after dependencies are installed).
+- `data/README.md` — dataset and synthetic-fixture documentation.
+- `results/README.md` — expected output files; no fabricated results are bundled.
