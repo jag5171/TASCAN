@@ -1,0 +1,3 @@
+/tascan-cassandra1 status=running exit=0 oom=false
+/tascan-cassandra2 status=running exit=0 oom=false
+/tascan-cassandra3 status=running exit=0 oom=false

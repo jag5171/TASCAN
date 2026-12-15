@@ -1,0 +1,15 @@
+query_id,backend,equivalent_to_postgres,latency_ms,reference_latency_ms,rows,error,sql
+Q1_order_by_id,postgres,True,1.254,61.456,1,,"SELECT order_id, customer_id, order_status FROM orders WHERE order_id = 'e481f51cbdc54678b7cc49136f2d6af7'"
+Q1_order_by_id,mongo,True,49.456,61.456,1,,"SELECT order_id, customer_id, order_status FROM orders WHERE order_id = 'e481f51cbdc54678b7cc49136f2d6af7'"
+Q1_order_by_id,cassandra,True,52.487,61.456,1,,"SELECT order_id, customer_id, order_status FROM orders WHERE order_id = 'e481f51cbdc54678b7cc49136f2d6af7'"
+Q2_customer_by_id,postgres,True,14.412,79.03,1,,"SELECT customer_id, customer_city, customer_state FROM customers WHERE customer_id = '9ef432eb6251297304e76186b10a928d'"
+Q2_customer_by_id,mongo,True,172.507,79.03,1,,"SELECT customer_id, customer_city, customer_state FROM customers WHERE customer_id = '9ef432eb6251297304e76186b10a928d'"
+Q2_customer_by_id,cassandra,True,35.092,79.03,1,,"SELECT customer_id, customer_city, customer_state FROM customers WHERE customer_id = '9ef432eb6251297304e76186b10a928d'"
+Q3_item_count,postgres,True,0.858,14.691,1,,SELECT COUNT(*) AS n FROM order_items WHERE order_id = 'e481f51cbdc54678b7cc49136f2d6af7'
+Q3_item_count,mongo,True,45.266,14.691,1,,SELECT COUNT(*) AS n FROM order_items WHERE order_id = 'e481f51cbdc54678b7cc49136f2d6af7'
+Q3_item_count,cassandra,True,89.18,14.691,1,,SELECT COUNT(*) AS n FROM order_items WHERE order_id = 'e481f51cbdc54678b7cc49136f2d6af7'
+Q4_payment_sum,postgres,True,1.108,8.896,1,,SELECT SUM(payment_value) AS total FROM order_payments WHERE order_id = 'e481f51cbdc54678b7cc49136f2d6af7'
+Q4_payment_sum,mongo,True,37.771,8.896,1,,SELECT SUM(payment_value) AS total FROM order_payments WHERE order_id = 'e481f51cbdc54678b7cc49136f2d6af7'
+Q4_payment_sum,cassandra,True,42.194,8.896,1,,SELECT SUM(payment_value) AS total FROM order_payments WHERE order_id = 'e481f51cbdc54678b7cc49136f2d6af7'
+Q5_status_count,postgres,True,26.772,137.838,8,,"SELECT order_status, COUNT(*) AS n FROM orders GROUP BY order_status ORDER BY order_status"
+Q5_status_count,mongo,True,164.53,137.838,8,,"SELECT order_status, COUNT(*) AS n FROM orders GROUP BY order_status ORDER BY order_status"

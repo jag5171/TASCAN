@@ -1,0 +1,9 @@
+aborts,backend,commits,pass,property,value
+,postgres_serializable,,True,atomicity_abort,1
+,postgres_serializable,,True,balance_conservation,0.0
+,postgres_serializable,,True,successful_transfers,30
+,mongo_transaction,,True,atomicity_abort,1
+,mongo_transaction,,True,balance_conservation,0.0
+,mongo_transaction,,True,successful_transfers,30
+0,mongo_native_snapshot,60,False,write_skew_violation_rate,1.0
+30,mongo_guarded,30,True,write_skew_violation_rate,0.0

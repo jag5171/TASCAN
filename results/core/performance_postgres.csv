@@ -1,0 +1,5 @@
+backend,clients,operations,throughput_ops_s,p50_ms,p95_ms,p99_ms,mean_ms,error_rate
+postgres,1,500,258.068,1.133,11.651,12.664,3.651,0.0
+postgres,5,500,905.837,1.317,19.807,21.057,5.244,0.0
+postgres,10,500,1113.892,3.973,26.129,37.805,8.516,0.0
+postgres,25,500,930.468,17.898,70.347,85.852,24.65,0.0

@@ -1,0 +1,4 @@
+timestamp=20261211_102115
+cassandra_bind_marker=question_mark
+cap_runner=persistent_docker_exec
+cassandra_un_nodes=3

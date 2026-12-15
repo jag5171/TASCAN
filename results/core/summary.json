@@ -1,0 +1,16 @@
+{
+  "query_equivalence_rate": 0.7142857142857143,
+  "query_failures": 4,
+  "acid::postgres_serializable::atomicity_abort": 1.0,
+  "acid::postgres_serializable::balance_conservation": 0.0,
+  "acid::postgres_serializable::successful_transfers": 30.0,
+  "acid::mongo_transaction::atomicity_abort": 1.0,
+  "acid::mongo_transaction::balance_conservation": 0.0,
+  "acid::mongo_transaction::successful_transfers": 30.0,
+  "acid::mongo_native_snapshot::write_skew_violation_rate": 1.0,
+  "acid::mongo_guarded::write_skew_violation_rate": 0.0,
+  "cap_availability::healthy": 1.0,
+  "cap_p95_latency_ms::healthy": 8.564,
+  "cap_availability::partition": 0.6298449612403101,
+  "cap_p95_latency_ms::partition": 7.1164
+}

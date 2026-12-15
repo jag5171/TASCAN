@@ -1,0 +1,10 @@
+total 121M
+-rw-r--r-- 1 root root 8.7M Dec 11 09:41 olist_customers_dataset.csv
+-rw-r--r-- 1 root root  59M Dec 11 09:41 olist_geolocation_dataset.csv
+-rw-r--r-- 1 root root  15M Dec 11 09:41 olist_order_items_dataset.csv
+-rw-r--r-- 1 root root 5.6M Dec 11 09:41 olist_order_payments_dataset.csv
+-rw-r--r-- 1 root root  14M Dec 11 09:41 olist_order_reviews_dataset.csv
+-rw-r--r-- 1 root root  17M Dec 11 09:41 olist_orders_dataset.csv
+-rw-r--r-- 1 root root 2.3M Dec 11 09:41 olist_products_dataset.csv
+-rw-r--r-- 1 root root 171K Dec 11 09:41 olist_sellers_dataset.csv
+-rw-r--r-- 1 root root 2.6K Dec 11 09:41 product_category_name_translation.csv

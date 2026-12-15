@@ -1,0 +1,3 @@
+phase,primary
+before,mongo1:27017
+after,mongo1:27017

@@ -1,0 +1,5 @@
+timestamp=20261212_142603
+replicated_performance=preserved_existing_10_per_backend
+postgres_durability_rounds=20
+mongo_failover_rounds=20
+cassandra_node_loss_rounds=5

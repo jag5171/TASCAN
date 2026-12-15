@@ -1,0 +1,8 @@
+NAME                IMAGE           COMMAND                  SERVICE      CREATED              STATUS                    PORTS
+tascan-cassandra1   cassandra:5.0   "docker-entrypoint.s…"   cassandra1   13 minutes ago       Up 13 minutes             7000-7001/tcp, 7199/tcp, 9160/tcp, 0.0.0.0:9042->9042/tcp, [::]:9042->9042/tcp
+tascan-cassandra2   cassandra:5.0   "docker-entrypoint.s…"   cassandra2   11 minutes ago       Up 11 minutes             7000-7001/tcp, 7199/tcp, 9160/tcp, 0.0.0.0:9043->9042/tcp, [::]:9043->9042/tcp
+tascan-cassandra3   cassandra:5.0   "docker-entrypoint.s…"   cassandra3   10 minutes ago       Up 10 minutes             7000-7001/tcp, 7199/tcp, 9160/tcp, 0.0.0.0:9044->9042/tcp, [::]:9044->9042/tcp
+tascan-mongo1       mongo:8.0       "docker-entrypoint.s…"   mongo1       13 minutes ago       Up 2 minutes              0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
+tascan-mongo2       mongo:8.0       "docker-entrypoint.s…"   mongo2       About a minute ago   Up About a minute         0.0.0.0:27018->27017/tcp, [::]:27018->27017/tcp
+tascan-mongo3       mongo:8.0       "docker-entrypoint.s…"   mongo3       About a minute ago   Up About a minute         0.0.0.0:27019->27017/tcp, [::]:27019->27017/tcp
+tascan-postgres     postgres:16     "docker-entrypoint.s…"   postgres     13 minutes ago       Up 13 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp

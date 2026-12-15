@@ -1,0 +1,5 @@
+backend,clients,operations,throughput_ops_s,p50_ms,p95_ms,p99_ms,mean_ms,error_rate
+cassandra,25,2000,302.978,79.615,106.938,162.944,81.725,0.0
+cassandra,10,2000,290.062,33.184,43.608,57.598,34.091,0.0
+cassandra,5,2000,288.653,16.645,21.71,24.801,17.059,0.0
+cassandra,1,2000,180.478,5.122,6.227,7.316,5.255,0.0

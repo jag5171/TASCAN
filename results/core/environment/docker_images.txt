@@ -1,0 +1,8 @@
+CONTAINER           REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+tascan-cassandra1   cassandra           5.0                 linux/amd64         2f273c245a92        539MB               9 days ago
+tascan-cassandra2   cassandra           5.0                 linux/amd64         2f273c245a92        539MB               9 days ago
+tascan-cassandra3   cassandra           5.0                 linux/amd64         2f273c245a92        539MB               9 days ago
+tascan-mongo1       mongo               8.0                 linux/amd64         a41c17abd625        1.29GB              2 days ago
+tascan-mongo2       mongo               8.0                 linux/amd64         a41c17abd625        1.29GB              2 days ago
+tascan-mongo3       mongo               8.0                 linux/amd64         a41c17abd625        1.29GB              2 days ago
+tascan-postgres     postgres            16                  linux/amd64         ce8115080264        661MB               2 weeks ago
